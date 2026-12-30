@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laagtestage</title>
+<meta name="claude:search" content="Laagtestage, een Nederlandstalige indoor fietstraining-app voor een smart trainer, zonder virtuele wereld. Je volgt een trainingsschema, maakt eigen workouts en schema's en rijdt ze in ERG-modus via Bluetooth. Rustig scherm met gekleurde vermogensblokken; het ritscherm kleurt mee met de zone. Alternatief voor Zwift-workouts.">
+<meta name="apple-mobile-web-app-title" content="Laagtestage">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0d12;--soft:#5a606b;--faint:#a3a9b3;--plate:#f2f4f6;--hair:#e4e7eb;--glass:rgba(255,255,255,.75);--ok:#24904a;--z1:#c3cbd4;--z2:#8fc0f0;--z3:#2f6fd8;--z4:#6a3fd0;--z5:#d01c62;--o1:#0b0d12;--o2:#fff;--t1:#f3f5f7;--t2:#e4f0fb;--t3:#d5e4fb;--t4:#e4dbfa;--t5:#fbdbe7;--ease:cubic-bezier(.23,1,.32,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c0e12;--ink:#f3f5f8;--soft:#a4acb8;--faint:#6d7683;--plate:#1a1e25;--hair:#262b34;--glass:rgba(255,255,255,.1);--ok:#4cc27a;--z1:#5d6875;--z2:#4c8fd0;--z3:#6aa2ff;--z4:#a585f7;--z5:#ff6b9f;--o1:#fff;--o2:#0c0e12;--t1:#0c0e12;--t2:#0f1f30;--t3:#10244a;--t4:#261a4a;--t5:#421329}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0e12;--ink:#f3f5f8;--soft:#a4acb8;--faint:#6d7683;--plate:#1a1e25;--hair:#262b34;--glass:rgba(255,255,255,.1);--ok:#4cc27a;--z1:#5d6875;--z2:#4c8fd0;--z3:#6aa2ff;--z4:#a585f7;--z5:#ff6b9f;--o1:#fff;--o2:#0c0e12;--t1:#0c0e12;--t2:#0f1f30;--t3:#10244a;--t4:#261a4a;--t5:#421329}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:80px 0 90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}h1{font-size:clamp(38px,5.4vw,56px)}h2{font-size:26px}h3{font-size:18px;letter-spacing:0}p{margin:0}
+.mut{color:var(--soft)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--plate);cursor:pointer;touch-action:manipulation;transition:transform 120ms var(--ease),background-color 120ms var(--ease)}
+button:active{transform:scale(.97)}button:disabled{opacity:.35;pointer-events:none}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}button.big{min-height:58px;padding-inline:34px;font-size:20px}
+button.quiet{background:none;color:var(--soft);padding-inline:12px}button.ico{width:44px;padding:0;flex:none}
+input,select,textarea{min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--plate);width:100%}
+:focus-visible{outline:3px solid var(--z3);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.stack{display:grid;gap:16px}.narrow{max-width:520px}
+.prof{display:flex;align-items:flex-end;width:100%;height:100%}.prof i{display:flex;align-items:flex-end;justify-content:center;border-right:1px solid transparent;background-clip:padding-box;border-radius:2px 2px 0 0;font:600 15px/1 Barlow,system-ui,sans-serif;padding-bottom:12px;overflow:hidden}
+.lg .prof i{border-right-width:3px;border-radius:7px 7px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px)}
+header>b{font-size:21px;font-weight:600;letter-spacing:-.01em}header>.row{justify-content:flex-end;flex-wrap:nowrap}
+nav{position:relative;display:flex}nav button{background:none;color:var(--soft);padding-inline:16px;z-index:1}nav button[aria-current=page]{color:var(--ink)}nav svg.ic{display:none}
+#pill{position:absolute;left:0;top:0;height:100%;width:100px;border-radius:99px;background:var(--plate);transform-origin:left;transition:transform 200ms var(--ease),width 200ms var(--ease)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}#conn span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1160px;margin:auto;padding:clamp(20px,4vh,44px) clamp(16px,3vw,32px) 110px}main.in{animation:in 120ms var(--ease)}@keyframes in{from{opacity:0}}
+section{margin-bottom:52px}
+.hero{display:grid;gap:26px}.hero .lg{height:clamp(170px,32vh,300px)}.hero .t{font-size:clamp(38px,5.4vw,56px);font-weight:600;line-height:1.1;color:var(--faint);white-space:nowrap}
+.wk{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;padding:6px 0;align-items:center}.wk>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;border-radius:16px;padding:14px 16px;text-align:start;justify-content:stretch;background:none}.tile:active{transform:scale(.99)}.tile .p{grid-column:1/-1;height:34px;margin-bottom:8px}.tile.next{background:var(--plate)}.tile.done{color:var(--soft)}.tile.done .p{opacity:.35}.tile .ic{color:var(--ok)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:4px 28px;margin-inline:-12px}
+.item{display:grid;grid-template-columns:112px minmax(0,1fr) auto auto;gap:18px;align-items:center;width:100%;padding:12px;border-radius:16px;text-align:start;justify-content:stretch;background:none}.item:active{transform:scale(.99)}.item .p{height:38px}.item .ic{color:var(--faint)}
+@media(hover:hover) and (pointer:fine){.item:hover,.tile:hover{background:var(--plate)}button.pri:hover{opacity:.88}}
+.plan{display:grid;gap:18px;padding:26px 0}.plan:first-child{padding-top:0}.strip .prof i{border-right:0}.plan+.plan{border-top:1px solid var(--hair)}.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;height:44px}
+.seg{display:inline-flex;background:var(--plate);border-radius:99px;padding:3px}.seg button{background:none;color:var(--soft);min-width:56px}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(8,9,12,.14)}
+.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;height:200px}.bars div{display:grid;align-content:end;text-align:center;font-size:15px;gap:6px}.bars i{background:var(--z2);display:block;border-radius:7px 7px 0 0}.bars .cw i{background:var(--z3)}
+.ride{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,84px) 44px;gap:14px;align-items:center;padding:12px 0}.ride span{text-align:end}
+.blk{display:grid;grid-template-columns:116px repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:14px 0}.blk h3{display:flex;gap:10px;align-items:center;min-height:48px}.blk h3 i{width:14px;height:14px;border-radius:4px;flex:none}.blk>.row{grid-column:-2/-1;flex-wrap:nowrap;gap:2px}
+label{display:grid;gap:5px;font-size:14px;color:var(--soft)}label>*{font-size:17px;color:var(--ink)}label.big input{font-size:30px;font-weight:600;background:none;padding:0;border-radius:4px}
+.dock{position:sticky;bottom:14px;background:var(--bg);box-shadow:0 1px 2px rgba(8,9,12,.08),0 8px 28px rgba(8,9,12,.16);border-radius:99px;padding:8px 8px 8px 24px;margin:0}
+.chip{display:inline-flex;align-items:center;background:var(--plate);border-radius:99px;padding-left:16px}
+a{color:inherit}.steps{margin:0;padding-left:22px;display:grid;gap:8px}.maat{background:var(--plate);border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;gap:22px}.maat .seg{background:var(--hair)}.opts{display:flex;flex-wrap:wrap;gap:16px 24px}.opts>div{display:grid;gap:6px;font-size:15px;justify-items:start}.opts .seg button{min-width:48px;padding-inline:14px;font-size:16px}
+.check{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;margin-bottom:36px}.check dl{display:flex;flex-wrap:wrap;gap:10px 32px;margin:0}.check dt{font-size:14px;color:var(--soft)}.check dd{margin:0;font-weight:600;font-size:19px}.check small{font-size:14px;font-weight:500;color:var(--soft)}.check .low dd{color:var(--z5)}.check .low small{color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 6px 6px 22px;display:flex;align-items:center;gap:12px;z-index:4;animation:up 200ms var(--ease);white-space:nowrap}#toast[hidden]{display:none}#toast button{background:none;font-weight:600}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);padding:28px;max-width:600px;width:calc(100% - 28px);max-height:90vh;overflow:auto}dialog[open]{animation:pop 200ms var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.97) translateY(4px)}}dialog::backdrop{background:rgba(8,9,12,.45)}
+dialog h2{padding-right:48px}dialog .x{position:absolute;top:18px;right:18px}dialog .lg{height:150px}.dev{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center}
+@media(max-width:860px){.blk{grid-template-columns:repeat(6,minmax(0,1fr))}.blk h3{grid-column:1/5}.blk>.row{grid-column:5/-1;grid-row:1;justify-content:flex-end}.blk label{grid-column:span 2}}
+@media(max-width:900px){header{grid-template-columns:auto 1fr auto}nav{justify-self:center}nav button{padding-inline:12px}}@media(max-width:700px){.bars span.mut{font-size:12px}.bars div:nth-child(odd) span.mut{visibility:hidden}.seg button{min-width:44px;padding-inline:12px}header{grid-template-columns:1fr auto}nav{justify-self:stretch;position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--hair);padding:6px 6px 10px;display:grid;grid-template-columns:repeat(4,1fr)}nav button{flex-direction:column;gap:2px;font-size:13px;padding:6px 2px;border-radius:12px}nav svg.ic{display:block}#pill{display:none}
+.wk{grid-template-columns:1fr;gap:4px;padding-block:10px}.wk>div{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.tile{padding:10px 12px}.item{grid-template-columns:76px minmax(0,1fr) auto auto;gap:12px}.ride{grid-template-columns:repeat(3,auto) 1fr 44px;gap:2px 16px}.ride>div{grid-column:1/5}.ride>button{grid-row:1/3;grid-column:5}.ride span:nth-of-type(3){text-align:start}#toast{bottom:92px}.dock{bottom:92px}.bars{gap:5px}}
+</style>
+<div id="shell"><header><b>Laagtestage</b><nav id="nav" aria-label="Hoofdmenu"></nav><div class="row"><button id="conn" data-a="devices"></button><button class="ico" data-a="tab" data-id="set" aria-label="Instellingen" title="Instellingen" id="gear"></button></div></header><main id="main"></main></div>
+<style>
+#ride{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(80px,1fr) auto;gap:clamp(12px,2.4vh,26px);padding:18px clamp(16px,3vw,36px) 22px;overflow:auto;z-index:5;background:var(--t1);transition:background-color 320ms var(--ease)}#ride[hidden]{display:none}#ride button{background:var(--glass)}#ride button.pri{background:var(--ink)}
+#msg{font-size:26px;font-weight:600;line-height:1.15}
+.now{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;gap:6px 28px}.now b{display:block;font-weight:600;line-height:.84;letter-spacing:-.03em}.now small{font-size:18px;color:var(--soft);display:block;margin-bottom:12px}
+#rp{font-size:clamp(100px,21vw,270px)}.now .m{font-size:clamp(52px,10.5vw,116px)}
+.sm{display:flex;flex-wrap:wrap;gap:4px 36px;font-size:18px;color:var(--soft);grid-column:1/-1;margin-top:14px}.sm b{display:inline;font-size:26px;color:var(--ink);letter-spacing:0;margin-right:5px}
+#rc{position:relative;min-height:80px}#rc .prof{position:absolute;inset:0}#rc .prof i{transition:opacity 320ms var(--ease);opacity:.45}#rc .prof i.past,#rc .prof i.cur{opacity:1}#rc svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.ctl>:last-child{justify-self:end}.ctl>:first-child{justify-self:start}.ctl .row{gap:14px;flex-wrap:nowrap}.ctl button{min-height:56px}.ctl .ico{width:56px}.ctl .pri{width:78px;min-height:78px;padding:0}.ctl .pri .ic{width:32px;height:32px;stroke-width:2.2}
+@media(max-width:900px){#rp{font-size:clamp(100px,18vw,170px)}}@media(max-width:560px){.now{grid-template-columns:1fr 1fr}.now>:first-child{grid-column:1/-1}.sm{gap:4px 20px}.ctl span{display:none}.ctl>button{width:56px;padding:0}#rp{font-size:min(38vw,150px)}.now .m{font-size:58px}}
+</style>
+<div id="ride" hidden>
+ <div class="row sp"><div><h2 class="mut" id="rn" style="font-size:18px;font-weight:500;letter-spacing:0"></h2><p id="msg" role="status"></p></div><div class="row"><button data-a="speed" id="spd"></button><button data-a="devices" id="rconn"></button></div></div>
+ <div class="now"><div><small>Watt</small><b id="rp">–</b></div><div><small>Doel<span id="rk"></span></small><b class="m" id="rt">–</b></div><div><small>Nog</small><b class="m" id="rl">–</b></div>
+ <div class="sm"><span><b id="rcad">–</b>rpm</span><span><b id="rh">–</b>bpm</span><span><b id="re">0:00</b>gereden</span><span><b id="rr">–</b><i id="rrl" style="font-style:normal">te gaan</i></span><span id="rnx" style="align-self:center"></span></div></div>
+ <div id="rc" class="lg"></div>
+ <div class="ctl"><button data-a="stop" id="bstop" aria-label="Stoppen"></button><div class="row"><button class="ico" data-a="easier" id="bmin" aria-label="5 procent lichter" title="5% lichter"></button><button class="pri" data-a="pause" id="bp"></button><button class="ico" data-a="harder" id="bplus" aria-label="5 procent zwaarder" title="5% zwaarder"></button></div><button data-a="skip" id="bskip" aria-label="Volgend blok"></button></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=(v,lo,hi,d)=>{v=parseFloat(String(v).replace(',','.'));return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+const mm=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+/* ---------- trainingen: % van FTP, duur in minuten ---------- */
+const S=(d,p)=>({t:'steady',d,p}),R=(d,p,q)=>({t:'ramp',d,p,q}),I=(n,d,p,r,q)=>({t:'int',n,d,p,r,q});
+const LIB=[
+['rec','Losrijden','Herstel','Heel rustig. Je moet makkelijk een gesprek kunnen voeren.',[S(25,50)]],
+['d30','Duur 30','Duur','Korte, rustige duurrit.',[R(5,45,65),S(20,66),R(5,60,40)]],
+['d45','Duur 45','Duur','Rustig aeroob werk, de basis van je winter.',[R(5,45,66),S(35,68),R(5,60,40)]],
+['d60','Duur 60','Duur','Langere duurrit met een iets steviger midden.',[R(5,45,65),S(15,66),S(20,72),S(15,66),R(5,60,40)]],
+['tempo','Tempo 3 × 8','Tempo','Stevig, maar goed vol te houden.',[R(8,45,75),I(3,8,82,3,55),R(5,60,40)]],
+['ss1','Sweet spot 3 × 8','Sweet spot','Net onder je drempel: veel effect per minuut.',[R(8,45,75),I(3,8,90,4,55),R(5,60,40)]],
+['ss2','Sweet spot 3 × 10','Sweet spot','Dezelfde intensiteit, langere blokken.',[R(8,45,75),I(3,10,90,4,55),R(5,60,40)]],
+['ss3','Sweet spot 2 × 18','Sweet spot','Twee lange blokken. Zoek een vaste cadans.',[R(8,45,75),I(2,18,90,5,55),R(5,60,40)]],
+['ou','Rond de drempel','Drempel','Wisselen tussen net onder en net boven je FTP.',[R(8,45,75),I(4,2,92,1,105),S(4,55),I(4,2,92,1,105),R(5,60,40)]],
+['th1','Drempel 4 × 5','Drempel','Vijf minuten op je FTP, met ruime rust.',[R(8,45,80),I(4,5,100,3,55),R(5,60,40)]],
+['th2','Drempel 5 × 5','Drempel','Een blok extra en net iets zwaarder.',[R(8,45,80),I(5,5,102,3,55),R(5,60,40)]],
+['v1','VO2max 5 × 2','VO2max','Kort en hard. Het laatste blok hoort zwaar te zijn.',[R(10,45,85),I(5,2,115,2,50),R(5,60,40)]],
+['v2','VO2max 5 × 3','VO2max','Drie minuten hard, drie minuten los.',[R(10,45,85),I(5,3,115,3,50),R(5,60,40)]],
+['v3','VO2max 6 × 3','VO2max','De zwaarste training in deze lijst.',[R(10,45,85),I(6,3,117,3,50),R(5,60,40)]],
+['3030','30/30','VO2max','Twee series van acht keer 30 seconden hard, 30 seconden los.',[R(10,45,85),I(8,.5,125,.5,50),S(4,50),I(8,.5,125,.5,50),R(5,60,40)]],
+['test','FTP-test','Test','Elke minuut 20 watt erbij, tot je niet meer kunt. Tik dan op Stoppen. Dit is een maximale inspanning: doe hem alleen als je fit bent. FTP = 75% van je beste minuut.',[]]
+].map(([id,name,kind,desc,blocks])=>({id,name,kind,desc,blocks}));
+const PLANS=[
+{id:'winter',name:'Fit de winter door',desc:'de eerste training van de week telt het zwaarst',weeks:[['ss1','d45','3030'],['tempo','d45','v1'],['ss2','d60','3030'],['tempo','d30','rec'],['th1','d45','v2'],['ss3','d60','3030'],['th2','d60','v2'],['test','d30','rec']]},
+{id:'ftp',name:'FTP omhoog',desc:'met een test aan het begin en het eind',weeks:[['test','d45','ss1'],['ss2','v1','d45'],['th1','v2','d60'],['tempo','d30','rec'],['th2','v3','d60'],['test','ou','d30']]},
+{id:'kort',name:'Weinig tijd',desc:'trainingen van 25 tot 45 minuten',weeks:[['v1','d30','ou'],['3030','d30','th1'],['ou','d30','v2'],['v1','rec','d30']]}
+];
+/* ---------- opslag ---------- */
+const KEY='wintertraining1';
+const DEF={ftp:0,beep:true,plan:null,mine:[],plans:[],hist:[],tab:'train',ew:null,ep:null,live:null,gen:[],lvl:100,pf:{goal:'fit',n:2,min:45,weeks:8},feel:null,ovr:'',ik:'',well:null,syn:0,iftp:0,up:[]};
+let st={...DEF};try{st={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let saveBad=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));saveBad=false}catch(e){saveBad=true}};
+const ftp=()=>st.ftp||180,all=()=>[...LIB,...st.mine],getW=id=>all().find(w=>w.id===id)||st.gen.find(w=>w.id===id)||(id?.startsWith('x-')?derive(id):undefined),getP=id=>[...PLANS,...st.plans].find(p=>p.id===id);
+const segs=w=>{
+ if(w.id==='test')return[{d:300,a:90,b:90,w:1},...Array.from({length:25},(_,i)=>({d:60,a:100+20*i,b:100+20*i,w:1}))];
+ const o=[];for(const b of w.blocks){if(b.t==='int')for(let i=0;i<b.n;i++)o.push({d:b.d*60,a:b.p,b:b.p,i:i+1,n:b.n},{d:b.r*60,a:b.q,b:b.q});else o.push({d:b.d*60,a:b.p,b:b.t==='ramp'?b.q:b.p,r:b.t==='ramp'})}
+ return o.filter(s=>s.d>0)};
+const dur=w=>segs(w).reduce((a,s)=>a+s.d,0),durT=w=>w.id==='test'?'15–25 min':Math.round(dur(w)/60)+' min';
+const pct=(s,v)=>s.w?v/ftp()*100:v,col=p=>`var(--z${p<60?1:p<76?2:p<95?3:p<107?4:5})`;
+const zone=p=>p<60?'Rustig':p<76?'Duur':p<88?'Tempo':p<95?'Sweet spot':p<107?'Drempel':'VO2max';
+const IC={chev:'<path d="m9 6 6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',play:'<path d="M8 5.5v13l10.500-6.500z" fill="currentColor"/>',pause:'<path d="M9 6v12M15 6v12"/>',skip:'<path d="M6 6v12l9-6zM18 6v12"/>',stop:'<rect x="6.500" y="6.500" width="11" height="11" rx="2"/>',bt:'<path d="m7 7.500 10 9-5 4.500V3l5 4.500-10 9"/>',heart:'<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/>',gear:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/>',train:'<path d="M4 19v-5h4v5M10 19V6h4v13M16 19v-8h4v8"/>',plans:'<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/>',work:'<path d="M5 6.500h14M5 12h14M5 17.500h9"/>',hist:'<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',copy:'<rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 5.500a1 1 0 0 0-1-1H6A1.500 1.500 0 0 0 4.500 6v8.500a1 1 0 0 0 1 1"/>',edit:'<path d="M5 19l1-4L16 5l3 3L9 18z"/>',trash:'<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>',ramp:'<path d="M4 18 20 7v11z"/>',flat:'<rect x="4" y="9" width="16" height="9" rx="1.500"/>',ints:'<path d="M4 18V7h4v11M10 18v-5h4v5M16 18V7h4v11"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const xb=`<button class="ico x" data-a="shut" aria-label="Sluiten">${ic('x')}</button>`;
+function prof(w,big,top){const g=segs(w),T=g.reduce((a,s)=>a+s.d,0)||1,hi=Math.max(...g.map(s=>Math.max(pct(s,s.a),pct(s,s.b)))),m=top||(big?Math.max(80,hi):Math.max(125,hi));
+ return `<div class="prof" role="img" aria-label="Vermogensprofiel van ${esc(w.name)}">${g.map(s=>{const a=pct(s,s.a),b=pct(s,s.b),h=Math.max(a,b),z=(a+b)/2,W=Math.round(s.w?s.a:s.a/100*ftp());return `<i style="flex:${s.d} 0 0;height:${h/m*100}%;background-color:${col(z)};color:var(--o${z<76?1:2})${a!==b?`;border-radius:0;clip-path:polygon(0 ${100-a/h*100}%,100% ${100-b/h*100}%,100% 100%,0 100%)`:''}">${big===2&&a===b&&s.d/T>.075?W:''}</i>`}).join('')}</div>`}
+const mt=d=>d<1?Math.round(d*60)+' sec':String(+(+d).toFixed(1)).replace('.',',')+' min',wt=p=>Math.round(p*ftp()/100)+' W';
+/* de kern van een training in een regel */
+const gist=w=>{if(w.id==='test')return'Elke minuut 20 W erbij';const i=w.blocks.filter(b=>b.t==='int');if(i.length)return[...new Set(i.map(b=>`${b.n} × ${mt(b.d)} op ${wt(b.p)}`))].join(', ')+(i.length>1&&new Set(i.map(b=>b.n+'|'+b.d+'|'+b.p)).size===1?`, ${i.length} series`:'');const s=w.blocks.filter(b=>b.t==='steady');return s.length?`${mt(s.reduce((a,b)=>a+b.d,0))} rond ${wt(s.reduce((a,b)=>a+b.d*b.p,0)/s.reduce((a,b)=>a+b.d,0))}`:'Oplopend'};
+const sess=()=>{const a=st.plan,p=a&&getP(a.id);if(!p)return null;const o=[];p.weeks.forEach((wk,i)=>(p.own?wk:wk.slice(0,a.n)).forEach((id,j)=>getW(id)&&o.push({k:i+'-'+j,wk:i,w:getW(id)})));return{p,o,next:o.find(s=>!a.done.includes(s.k))}};
+
+/* ---------- op maat: schema maken, dagvorm, niveau ---------- */
+const HARD=['Tempo','Sweet spot','Drempel','VO2max'],EXP={Herstel:2,Duur:4,Tempo:5,'Sweet spot':6,Drempel:7,VO2max:8,Test:10};
+const day=(ago=0)=>{const d=new Date();d.setDate(d.getDate()-ago);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+/* een training van een soort, niveau 0-3, die precies in het aantal minuten past */
+function make(kind,l,min){l=Math.min(3,Math.max(0,l));const id=`g-${kind}-${l}-${min}`,room=min-13;
+ if(kind==='Duur')return{id,name:'Duur '+min,kind,desc:'Rustig en gelijkmatig.',blocks:[R(5,45,65),S(min-10,64+2*l),R(5,60,40)]};
+ const[ds,r,p,cap]={Tempo:[[8,10,12,15],3,[82,82,84,85],50],'Sweet spot':[[6,8,10,12],3,[88,90,90,91],42],Drempel:[[4,5,6,8],3,[97,99,100,100],30],VO2max:[[2,2,3,3],0,[112,115,114,117],18]}[kind];
+ const d=ds[l],rr=r||d,n=Math.max(2,Math.min(Math.floor(room/(d+rr)),Math.floor(cap/d))),left=room-n*(d+rr),b=[R(8,45,78),I(n,d,p[l],rr,54)];if(left>=1)b.push(S(left,60));b.push(R(5,58,40));
+ return{id,name:`${kind} ${n} × ${d}`,kind,desc:'',blocks:b}}
+const GOAL={fit:['Fit blijven',['Sweet spot','VO2max','Drempel'],'Tempo'],ftp:['FTP omhoog',['Sweet spot','Drempel','VO2max'],'Sweet spot'],uit:['Uithouding',['Tempo','Sweet spot','Tempo'],'Sweet spot']};
+function personal(f){const ctl=lastWell('ctl'),base=ctl==null?0:ctl<25?0:ctl<50?1:2,[nm,keys,sec]=GOAL[f.goal],weeks=[],gen=new Map(),add=w=>{if(w.id[1]==='-')gen.set(w.id,w);return w.id};let h=0;
+ for(let i=0;i<f.weeks;i++){const rest=f.n>1&&i%4===3,l=base+Math.floor(h/3),short=Math.max(30,f.min-15),wk=[];
+  if(rest)for(let j=0;j<Math.min(f.n,3);j++)wk.push(add(make(j?'Duur':'Tempo',0,short)));
+  else{const key=keys[h%keys.length];wk.push(add(make(key,l,f.min)));if(f.n>1)wk.push(add(make('Duur',Math.min(2,l),f.min)));if(f.n>2)wk.push(add(make(key===sec?'VO2max':sec,l,f.min)));if(f.n>3)wk.push(add(make('Duur',Math.min(2,l),f.min)));h++}
+  weeks.push(wk)}
+ if(!st.ftp)weeks[0][0]='test';weeks[weeks.length-1][0]='test';return{name:nm,weeks,gen:[...gen.values()]}}
+/* rustiger versie van een training; id x-licht-<id> of x-rust-<id> */
+function derive(id){const m=/^x-(licht|rust)-(.+)$/.exec(id),w=m&&getW(m[2]);if(!w)return;
+ if(m[1]==='rust'){const t=Math.min(40,Math.max(25,w.id==='test'?30:Math.round(dur(w)/60)));return{id,name:'Rustig '+t,kind:'Herstel',desc:'',blocks:[R(5,42,55),S(t-10,55),R(5,55,40)]}}
+ return{...w,id,name:w.name.replace(/\d+ × .*$/,'').trim()+' licht',blocks:w.blocks.map(b=>b.t==='int'?{...b,n:b.n>2?b.n-1:b.n,p:Math.max(70,b.p-4)}:b)}}
+const well=()=>st.well||{},lastWell=k=>{for(let i=0;i<4;i++){const v=well()[day(i)]?.[k];if(v!=null)return v}return null};
+const span=(k,a,b)=>{const o=[];for(let i=a;i<b;i++){const v=well()[day(i)]?.[k];if(v>0)o.push(v)}return o},avg=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=avg(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/Math.max(1,a.length-1))};
+function ready(){const why=[],facts=[];
+ const h7=span('hrv',0,7).map(Math.log),h0=span('hrv',7,60).map(Math.log);
+ if(h7.length>=3&&h0.length>=14){const m=avg(h0),s=sd(h0)*.5,x=avg(h7),low=x<m-s;facts.push(['HRV, 7 dagen',Math.round(Math.exp(x))+' ms',`normaal ${Math.round(Math.exp(m-s))}–${Math.round(Math.exp(m+s))}`,low]);if(low)why.push('je HRV ligt onder je normaal')}
+ const r3=span('rhr',0,3),r0=span('rhr',3,60);if(r3.length&&r0.length>=14){const m=avg(r0),x=avg(r3),hi=x-m>=Math.max(3,sd(r0));facts.push(['Rustpols',Math.round(x)+'',`normaal ${Math.round(m)}`,hi]);if(hi)why.push('je rustpols is hoger dan normaal')}
+ const sl=well()[day()]?.sleep;if(sl){const lo=sl<5*3600;facts.push(['Slaap',`${Math.floor(sl/3600)}:${String(Math.floor(sl%3600/60)).padStart(2,'0')}`,'uur',lo]);if(lo)why.push('je sliep korter dan 5 uur')}
+ const c=lastWell('ctl'),a=lastWell('atl');if(c!=null&&a!=null){const hi=c>15&&a-c>20;facts.push(['Vorm',(c-a>0?'+':'')+Math.round(c-a),`conditie ${Math.round(c)}`,hi]);if(hi)why.push('je hebt veel getraind')}
+ const feel=st.feel?.d===day()?st.feel.v:'',s=Math.max(0,why.length-(feel==='fris'?1:0))+(feel==='moe'?2:0);if(feel==='moe')why.unshift('je bent moe');
+ return{facts,why,feel,mode:st.ovr===day()?'':s>=2?'rust':s===1?'licht':''}}
+/* wat rijd je vandaag */
+function today(w){const r=ready();let m=r.mode;if(m&&w.kind==='Test')m='rust';else if(m==='licht'&&!HARD.includes(w.kind))m='';else if(m==='rust'&&w.kind==='Herstel')m='';return{...r,mode:m,w:m?getW(`x-${m}-${w.id}`):w}}
+const lvl=w=>HARD.includes(w.kind)&&!w.id.startsWith('x-')?st.lvl:100;
+/* ---------- intervals.icu (Garmin) ---------- */
+const API='https://intervals.icu/api/v1/athlete/0';let syncing=false,syncErr='';
+const call=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{Authorization:'Basic '+btoa('API_KEY:'+st.ik)}});if(!r.ok)throw Error(r.status===401||r.status===403?'De sleutel klopt niet.':'intervals.icu gaf fout '+r.status+'.');return r.json()};
+async function sync(){if(!st.ik||syncing)return;syncing=true;syncErr='';try{
+  const W=await call(`/wellness?oldest=${day(60)}&newest=${day()}`),o={};for(const x of W)o[x.id]={hrv:x.hrv,rhr:x.restingHR,sleep:x.sleepSecs,ctl:x.ctl,atl:x.atl};st.well=o;st.syn=Date.now();
+  try{const a=await call(''),s=(a.sportSettings||[]).find(s=>(s.types||[]).includes('Ride'));st.iftp=+(s?.indoor_ftp||s?.ftp)||0;if(!st.ftp&&st.iftp>=60&&st.iftp<=500)st.ftp=st.iftp}catch(e){}
+  for(const u of[...st.up]){await send(u);st.up=st.up.filter(x=>x.at!==u.at)}
+ }catch(e){syncErr=e instanceof TypeError?'Geen verbinding met intervals.icu. Dit werkt alleen als je de app op je eigen webadres opent, met internet.':e.message}
+ syncing=false;save();if(!X&&!st.ew&&!st.ep&&!$('dlg').open&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))draw()}
+function tcx(u){const t0=u.at-u.log.length*1000,iso=i=>new Date(t0+i*1000).toISOString();return`<?xml version="1.0" encoding="UTF-8"?><TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2" xmlns:x="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Activities><Activity Sport="Biking"><Id>${iso(0)}</Id><Lap StartTime="${iso(0)}"><TotalTimeSeconds>${u.log.length}</TotalTimeSeconds><DistanceMeters>0</DistanceMeters><Calories>${Math.round(u.log.reduce((a,l)=>a+l[1],0)/1000)}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>${u.log.map((l,i)=>`<Trackpoint><Time>${iso(i)}</Time>${l[2]?`<HeartRateBpm><Value>${l[2]}</Value></HeartRateBpm>`:''}${l[3]?`<Cadence>${Math.min(254,l[3])}</Cadence>`:''}<Extensions><x:TPX><x:Watts>${Math.max(0,l[1])}</x:Watts></x:TPX></Extensions></Trackpoint>`).join('')}</Track></Lap></Activity></Activities></TrainingCenterDatabase>`}
+async function send(u){const f=new FormData();f.append('file',new Blob([tcx(u)],{type:'application/xml'}),'laagtestage.tcx');await call('/activities?name='+encodeURIComponent('Laagtestage: '+u.n),{method:'POST',body:f})}
+
+const TABS={train:'Trainen',plans:"Schema's",work:'Workouts',hist:'Historie'};
+const item=w=>`<button class="item" data-a="view" data-id="${w.id}"><span class="p">${prof(w)}</span><span><h3>${esc(w.name)}</h3><span class="mut">${esc(gist(w))}</span></span><span class="mut">${durT(w)}</span>${ic('chev')}</button>`;
+let pickN={};
+const V={
+train(){const s=sess();
+ const ask=st.ftp?'':`<section class="stack narrow"><h1>Wat is je FTP?</h1><p class="mut">Je vindt hem in je Zwift-profiel. Alle wattages volgen hieruit.</p><div class="row"><input id="ftp0" inputmode="numeric" placeholder="230" aria-label="FTP in watt" style="width:130px"><button class="pri" data-a="ftp0">Opslaan</button><button class="quiet" data-a="view" data-id="test">Doe de test</button></div></section>`;
+ const lw=st.live&&getW(st.live.id),live=lw?`<section class="row sp" style="background:var(--plate);padding:14px 14px 14px 24px;border-radius:24px"><p><b>${esc(lw.name)}</b> onderbroken na ${mm(st.live.log.length)}</p><div class="row"><button class="pri" data-a="resume">Verder rijden</button><button class="quiet" data-a="droplive">Weggooien</button></div></section>`:'';
+ if(!s||!s.next)return live+ask+(s?`<h1 style="margin-bottom:28px">Schema afgerond</h1>`:'')+maat()+planList();
+ const T=today(s.next.w),w=T.w,done=k=>st.plan.done.includes(k),L=lvl(w);
+ const check=`<section class="check"><div class="row"><span>Hoe voel je je?</span><div class="seg" role="group" aria-label="Hoe voel je je?">${[['fris','Fris'],['ok','Gewoon'],['moe','Moe']].map(([k,n])=>`<button aria-pressed="${T.feel===k}" data-a="feel" data-n="${k}">${n}</button>`).join('')}</div></div>${T.facts.length?`<dl>${T.facts.map(([n,v,x,b])=>`<div class="${b?'low':''}"><dt>${n}</dt><dd>${v} <small>${x}</small></dd></div>`).join('')}</dl>`:st.ik?'':`<button class="quiet" data-a="tab" data-id="set">${ic('heart')}Koppel Garmin</button>`}</section>`;
+ return live+ask+(st.ftp?check:'')+`<section class="hero"><div><div class="row sp" style="gap:4px 20px"><h1>${esc(w.name)}</h1><span class="t">${durT(w)}</span></div><p class="mut" style="font-size:20px;margin-top:6px">${esc(gist(w))}${L!==100?`, blokken op ${L}%`:''}</p>${T.mode?`<p class="row" style="margin-top:10px"><span>Aangepast: ${esc(T.why.join(' en '))}.</span><button class="quiet" data-a="ovr">Toch ${esc(s.next.w.name)}</button></p>`:''}</div><div class="lg">${prof(w,2)}</div><div class="row"><button class="${st.ftp?'pri ':''}big" data-a="start" data-id="${w.id}" data-k="${T.mode&&s.next.w.id==='test'?'':s.next.k}">${ic('play')}Start</button><button class="quiet" data-a="start" data-id="${w.id}" data-demo="1">Proefrit</button><button class="quiet" data-a="skipS" data-k="${s.next.k}">Sla over</button></div></section>`
+ +`<section><div class="row sp" style="margin-bottom:14px"><h2>${esc(s.p.name)}</h2><span class="mut">${s.o.filter(x=>done(x.k)).length} van ${s.o.length} gedaan</span></div>${s.p.weeks.map((_,i)=>{const o=s.o.filter(x=>x.wk===i);return o.length?`<div class="wk"><span class="mut">Week ${i+1}</span><div>${o.map(x=>`<button class="tile ${done(x.k)?'done':x.k===s.next.k?'next':''}" data-a="view" data-id="${x.w.id}" data-k="${x.k}"><span class="p">${prof(x.w)}</span><span>${esc(x.w.name)}</span>${done(x.k)?ic('check'):`<span class="mut">${x.w.id==='test'?'':Math.round(dur(x.w)/60)+"'"}</span>`}</button>`).join('')}</div></div>`:''}).join('')}</section>`},
+plans(){return st.ep?planEdit():`<h1 class="vh">Schema's</h1>`+maat()+planList()+`<button data-a="newP">${ic('plus')}Eigen schema</button>`},
+work(){if(st.ew)return workEdit();const G=[['Rustig',['Herstel','Duur']],['Tempo',['Tempo','Sweet spot']],['Hard',['Drempel','VO2max']],['Meten',['Test']]];
+ return `<h1 class="vh">Workouts</h1><section><div class="row sp" style="margin-bottom:10px"><h2>Eigen</h2><button data-a="newW">${ic('plus')}Nieuw</button></div>${st.mine.length?`<div class="list">${st.mine.map(item).join('')}</div>`:'<p class="mut">Bouw er zelf een, of open een workout en maak er je eigen versie van.</p>'}</section>`+G.map(([n,k])=>`<section><h2 style="margin-bottom:10px">${n}</h2><div class="list">${LIB.filter(w=>k.includes(w.kind)).map(item).join('')}</div></section>`).join('')},
+hist(){const mon=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d},wk=[];for(let i=7;i>=0;i--){const a=mon(Date.now());a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);wk.push({a,m:Math.round(st.hist.filter(h=>h.at>=+a&&h.at<+b).reduce((s,h)=>s+h.s,0)/60)})}const mx=Math.max(60,...wk.map(x=>x.m));
+ if(!st.hist.length)return'<h1>Nog geen ritten</h1><p class="mut" style="margin-top:10px">Na je eerste training zie je hier je minuten per week.</p>';
+ return `<h1 class="vh">Historie</h1><section class="stack"><h2>Minuten per week</h2><div class="bars">${wk.map((x,i)=>`<div class="${i===7?'cw':''}"><span>${x.m||''}</span><i style="height:${x.m/mx*140}px"></i><span class="mut">${i===7?'nu':x.a.getDate()+'/'+(x.a.getMonth()+1)}</span></div>`).join('')}</div></section><section>${st.hist.slice().reverse().map(h=>`<div class="ride"><div><h3>${esc(h.n)}</h3><span class="mut">${new Date(h.at).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'})}</span></div><span>${Math.round(h.s/60)} min</span><span>${h.w} W</span><span class="mut">${h.h?h.h+' bpm':'—'}</span><button class="ico quiet" data-a="delH" data-id="${h.at}" aria-label="Verwijder rit" title="Verwijder">${ic('trash')}</button></div>`).join('')}</section>`},
+set(){return `<section class="stack narrow"><h1>Instellingen</h1><label>FTP in watt<input id="ftp" data-s="ftp" inputmode="numeric" value="${st.ftp||''}" placeholder="180"></label><label style="display:flex;align-items:center;gap:14px;min-height:48px"><input id="beep" type="checkbox" data-s="beep" style="width:24px;min-height:24px;accent-color:var(--ink)" ${st.beep?'checked':''}><span>Piepjes vlak voor een nieuw blok</span></label></section><section class="stack narrow"><h2>Garmin</h2>${st.ik?`<p class="row">${syncErr?'':'<span class="dot"></span>'}<span>${syncErr?esc(syncErr):st.syn?'Gekoppeld via intervals.icu, bijgewerkt '+new Date(st.syn).toLocaleString('nl-NL',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'Bezig met ophalen'}</span></p>${st.syn&&!Object.values(well()).some(x=>x.hrv||x.rhr||x.sleep)?'<p>Er kwam nog geen slaap, hartslag of HRV mee. Zet bij intervals.icu, onder Garmin, "Download wellness data" aan.</p>':''}${st.up.length?`<p>${st.up.length} rit wacht op versturen.</p>`:''}<div class="row"><button data-a="syncN">Werk bij</button>${st.iftp&&st.iftp!==st.ftp?`<button data-a="setftp" data-n="${st.iftp}">Neem FTP ${st.iftp} over</button>`:''}<button class="quiet" data-a="unlink">Ontkoppel</button></div>`:`<ol class="steps"><li>Maak een account op <a href="https://intervals.icu" target="_blank" rel="noopener">intervals.icu</a> en koppel daar Garmin.</li><li>Zet bij Garmin "Download wellness data" aan.</li><li>Maak onderaan bij Settings, Developer Settings een API-sleutel.</li></ol><label>API-sleutel<input id="ikey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="row"><button class="pri" data-a="link">Koppel</button></div><p class="mut">De sleutel blijft op dit apparaat en komt niet in je reservekopie.</p>`}</section><section class="stack narrow"><h2>Reservekopie</h2><p class="mut">Je gegevens staan alleen in deze browser op dit apparaat.</p><div class="row"><button data-a="backup">${ic('copy')}Kopieer</button></div><textarea id="bk" rows="3" aria-label="Reservekopie" placeholder="Plak hier een kopie"></textarea><div class="row"><button data-a="restore">Zet terug</button></div></section>`}
+};
+const segm=(k,l,o)=>`<div><span class="mut">${l}</span><div class="seg" role="group" aria-label="${l}">${o.map(([v,n])=>`<button aria-pressed="${st.pf[k]===v}" data-a="pf" data-f="${k}" data-n="${v}">${n}</button>`).join('')}</div></div>`;
+const strip=(wks,get)=>`<div class="strip" aria-hidden="true">${wks.map(k=>`<div style="display:flex;gap:3px;align-items:end">${k.map(id=>get(id)?`<div style="flex:1;height:100%">${prof(get(id))}</div>`:'').join('')}</div>`).join('')}</div>`;
+function maat(){const p=personal(st.pf),get=id=>p.gen.find(w=>w.id===id)||getW(id),c=lastWell('ctl');
+ return`<section class="maat"><div><h2>Op maat</h2><p class="mut">${c!=null?`Start op je conditie van nu (${Math.round(c)}). `:''}Past zich aan op je herstel en hoe zwaar het was.</p></div><div class="opts">${segm('goal','Doel',Object.entries(GOAL).map(([k,v])=>[k,v[0]]))}${segm('n','Keer per week',[1,2,3,4].map(n=>[n,n+'×']))}${segm('min','Minuten',[30,45,60,75].map(n=>[n,n]))}${segm('weeks','Weken',[4,8,12].map(n=>[n,n]))}</div>${strip(p.weeks,get)}<div><button class="pri" data-a="mkP">Maak schema</button></div></section>`}
+const planList=()=>`<section>${[...st.plans,...PLANS].sort((a,b)=>(st.plan?.id===b.id)-(st.plan?.id===a.id)).map(p=>{const on=st.plan?.id===p.id,n=on?st.plan.n:pickN[p.id]||2,ok=p.weeks.flat().length;return `<div class="plan"><div class="row sp"><div><h2>${esc(p.name)}</h2><p class="mut">${p.weeks.length} weken${p.desc?', '+esc(p.desc):''}</p></div>${on?`<span class="row" style="gap:6px"><span class="dot"></span>Actief</span>`:''}</div>${strip(p.weeks.map(k=>p.own?k:k.slice(0,n)),getW)}<div class="row">${p.own?'':`<div class="seg" role="group" aria-label="Keer per week">${[1,2,3].map(i=>`<button aria-pressed="${n===i}" data-a="${on?'pick':'setN'}" data-id="${p.id}" data-n="${i}">${i}×</button>`).join('')}</div><span class="mut">per week</span>`}${on?'':`<button data-a="pick" data-id="${p.id}" data-n="${p.own?9:n}" ${ok?'':'disabled'}>${ic('play')}Begin</button>`}${p.own?`<button class="quiet" data-a="editP" data-id="${p.id}">${ic('edit')}Bewerk</button>`:`<button class="quiet" data-a="copyP" data-id="${p.id}">${ic('copy')}Eigen versie</button>`}</div></div>`}).join('')}</section>`;
+function workEdit(){const w=st.ew,f=(i,k,l,v,mn,mx)=>`<label>${l}<input id="b${i}${k}" data-b="${i}" data-f="${k}" data-min="${mn}" data-max="${mx}" inputmode="decimal" value="${String(v).replace('.',',')}"></label>`;
+ return `<section class="hero"><label class="big">Naam<input id="wn" data-w="name" value="${esc(w.name)}"></label>${segs(w).length?`<div class="lg">${prof(w,2)}</div>`:''}</section><section>${w.blocks.map((b,i)=>`<div class="blk"><h3><i style="background:${col(b.t==='ramp'?(b.p+b.q)/2:b.p)}"></i>${{steady:'Vast',ramp:'Verloop',int:'Interval'}[b.t]}</h3>${b.t==='int'?f(i,'n','Aantal',b.n,1,40)+f(i,'d','Hard, min',b.d,.1,60)+f(i,'p',`%, ${wt(b.p)}`,b.p,30,200)+f(i,'r','Rust, min',b.r,0,30)+f(i,'q',`%, ${wt(b.q)}`,b.q,30,200):f(i,'d','Duur, min',b.d,.1,240)+f(i,'p',`${b.t==='ramp'?'Van ':''}%, ${wt(b.p)}`,b.p,30,200)+(b.t==='ramp'?f(i,'q',`Tot %, ${wt(b.q)}`,b.q,30,200):'')}<div class="row"><button class="ico quiet" data-a="up" data-i="${i}" aria-label="Omhoog" title="Omhoog" ${i?'':'disabled'}>${ic('up')}</button><button class="ico quiet" data-a="dupB" data-i="${i}" aria-label="Kopieer blok" title="Kopieer">${ic('copy')}</button><button class="ico quiet" data-a="delB" data-i="${i}" aria-label="Verwijder blok" title="Verwijder">${ic('x')}</button></div></div>`).join('')}<div class="row" style="padding-top:14px"><button data-a="addB" data-t="steady">${ic('flat')}Vast</button><button data-a="addB" data-t="int">${ic('ints')}Interval</button><button data-a="addB" data-t="ramp">${ic('ramp')}Verloop</button></div></section><section class="row sp dock"><span>${durT(w)}</span><div class="row">${getW(w.id)?`<button class="ico quiet" data-a="delW" aria-label="Verwijder workout" title="Verwijder">${ic('trash')}</button>`:''}<button class="quiet" data-a="cancelW">Annuleer</button><button class="pri" data-a="saveW" ${segs(w).length?'':'disabled'}>Bewaar</button></div></section>`}
+function planEdit(){const p=st.ep;return `<section><label class="big">Naam<input id="pn" data-p="name" value="${esc(p.name)}"></label></section><section>${p.weeks.map((k,i)=>{const m=Math.round(k.reduce((a,id)=>a+(getW(id)?dur(getW(id)):0),0)/60);return `<div class="stack" style="padding:14px 0;gap:8px"><div class="row sp"><h3>Week ${i+1} <span class="mut" style="font-weight:500">${m?m+' min':''}</span></h3><div class="row" style="gap:0"><button class="ico quiet" data-a="dupWk" data-i="${i}" aria-label="Kopieer week" title="Kopieer week">${ic('copy')}</button><button class="ico quiet" data-a="delWk" data-i="${i}" aria-label="Verwijder week" title="Verwijder week">${ic('x')}</button></div></div><div class="row">${k.map((id,j)=>`<span class="chip">${esc(getW(id)?.name)}<button class="ico quiet" data-a="delS" data-i="${i}" data-j="${j}" aria-label="Haal weg">${ic('x')}</button></span>`).join('')}<select id="ad${i}" data-add="${i}" style="width:170px;border-radius:99px;min-height:44px" aria-label="Voeg training toe aan week ${i+1}"><option value="">Voeg toe</option>${all().map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div></div>`}).join('')}<div style="padding-top:10px"><button data-a="addWk">${ic('plus')}Week</button></div></section><section class="row sp dock"><span>${p.weeks.length} weken</span><div class="row">${getP(p.id)?`<button class="ico quiet" data-a="delP" aria-label="Verwijder schema" title="Verwijder">${ic('trash')}</button>`:''}<button class="quiet" data-a="cancelP">Annuleer</button><button class="pri" data-a="saveP" ${p.weeks.flat().length?'':'disabled'}>Bewaar</button></div></section>`}
+let shown='';
+function draw(){save();if(!$('pill'))$('nav').innerHTML='<span id="pill"></span>'+Object.entries(TABS).map(([k,v])=>`<button data-a="tab" data-id="${k}">${ic(k)}${v}</button>`).join('');
+ const m=$('main');m.innerHTML=(saveBad?'<p role="alert" style="margin-bottom:20px"><b>Deze browser bewaart niets. Je ritten gaan verloren als je de pagina sluit.</b></p>':'')+(V[st.tab]||V.train)();
+ if(shown!==st.tab){m.classList.remove('in');void m.offsetWidth;m.classList.add('in');shown=st.tab}pill();conn()}
+function pill(){let c=null;for(const b of $('nav').querySelectorAll('button'))if(b.dataset.id===st.tab){b.setAttribute('aria-current','page');c=b}else b.removeAttribute('aria-current');const p=$('pill');p.style.opacity=c?1:0;if(c){p.style.width=c.offsetWidth+'px';p.style.transform=`translateX(${c.offsetLeft}px)`}}
+addEventListener('resize',()=>pill());document.fonts?.ready.then(()=>pill());
+const dlg=h=>{$('dlg').innerHTML=xb+h;if(!$('dlg').open)$('dlg').showModal()},shut=()=>$('dlg').close();
+const sure=(t,yes,a)=>{pend=a;dlg(`<div class="stack"><h2>${t}</h2><div class="row"><button class="pri" data-a="yes">${yes}</button><button class="quiet" data-a="shut">Terug</button></div></div>`)};let pend=null;
+/* eerst doen, daarna 6 seconden terug te draaien */
+let back=null,tt=0;const undoable=(msg,f)=>{back=JSON.stringify(st);f();draw();$('toast').innerHTML=`<span>${msg}</span><button data-a="undoT">Maak ongedaan</button>`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;back=null},6000)};
+/* ---------- Bluetooth ---------- */
+const B={dev:null,cp:null,mode:'',w:0,c:null,h:null,at:0,hat:0,name:'',hr:null,sent:-1,busy:false,want:null,err:'',cr:null,ok:false};
+const hex=s=>`0000${s}-0000-1000-8000-00805f9b34fb`,WAHOO='a026e005-0a7d-4ab3-97fa-f1500f9feb8b';
+const wr=(c,a)=>{const u=new Uint8Array(a);return c.writeValueWithResponse?c.writeValueWithResponse(u):c.writeValue(u)};
+function bike(v){let o=2;const f=v.getUint16(0,true),u=()=>{const x=v.getUint16(o,true);o+=2;return x};
+ if(!(f&1))u();if(f&2)u();if(f&4)B.c=u()/2;if(f&8)u();if(f&16)o+=3;if(f&32)o+=2;if(f&64){B.w=v.getInt16(o,true);o+=2;B.at=Date.now()}if(f&128)o+=2;if(f&256)o+=5;if(f&512){const h=v.getUint8(o);if(h&&!B.hr)B.h=h,B.hat=Date.now()}}
+function cps(v){const f=v.getUint16(0,true);B.w=v.getInt16(2,true);B.at=Date.now();let o=4;if(f&1)o++;if(f&4)o+=2;if(f&16)o+=6;if(f&32&&v.byteLength>=o+4){const r=v.getUint16(o,true),t=v.getUint16(o+2,true),p=B.cr;if(p&&t!==p.t){B.c=Math.round(((r-p.r)&65535)*61440/((t-p.t)&65535));B.cr={r,t,n:Date.now()}}else if(!p)B.cr={r,t,n:Date.now()};else if(Date.now()-p.n>3000)B.c=0}}
+const sub=async(s,id,fn)=>{const c=await s.getCharacteristic(id);await c.startNotifications();c.addEventListener('characteristicvaluechanged',e=>fn(e.target.value));return c};
+async function link(){B.err='';const g=await B.dev.gatt.connect();B.sent=-1;B.cr=null;
+ let s=null;try{s=await g.getPrimaryService(hex('1826'))}catch(e){}
+ if(s){await sub(s,hex('2ad2'),bike);B.cp=await sub(s,hex('2ad9'),v=>{if(v.getUint8(0)===128&&v.getUint8(2)!==1&&v.getUint8(1)===5){B.err='De trainer weigert het doelvermogen. Sluit Zwift en andere apps en koppel opnieuw.';B.sent=-1}});await wr(B.cp,[0]);try{await wr(B.cp,[7])}catch(e){}B.mode='ftms'}
+ else{s=await g.getPrimaryService(hex('1818'));await sub(s,hex('2a63'),cps);B.cp=await s.getCharacteristic(WAHOO);try{await B.cp.startNotifications()}catch(e){}await wr(B.cp,[0x20,0xEE,0xFC]);B.mode='wahoo'}
+ B.ok=true}
+async function trainer(){const d=await navigator.bluetooth.requestDevice({filters:[{services:[hex('1826')]},{services:[hex('1818')]}],optionalServices:[hex('1826'),hex('1818')]});
+ if(B.dev&&B.dev!==d){const o=B.dev;B.dev=null;o.gatt.disconnect()}B.dev=d;B.name=d.name||'Trainer';
+ if(!d._w){d._w=1;d.addEventListener('gattserverdisconnected',()=>{if(B.dev!==d)return;B.ok=false;B.w=0;B.c=null;conn();if(X)halt('auto','Verbinding met je trainer weg. Ik probeer opnieuw.');retry(d,0)})}
+ await link()}
+async function retry(d,n){if(B.dev!==d||B.ok||n>8)return;await new Promise(r=>setTimeout(r,1500+n*1000));try{if(B.dev===d&&!B.ok)await link()}catch(e){B.ok=false}conn();if(!B.ok)retry(d,n+1)}
+async function heart(){const d=await navigator.bluetooth.requestDevice({filters:[{services:[hex('180d')]}]});const g=await d.gatt.connect(),s=await g.getPrimaryService(hex('180d'));await sub(s,hex('2a37'),v=>{B.h=v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1);B.hat=Date.now()});B.hr=d;d.addEventListener('gattserverdisconnected',()=>{if(B.hr===d){B.hr=null;B.h=null;conn()}})}
+async function aim(w){B.want=Math.round(Math.min(1200,Math.max(25,w)));if(B.busy||!B.ok)return;B.busy=true;
+ try{while(B.want!==B.sent&&B.ok){const x=B.want;await wr(B.cp,[B.mode==='ftms'?5:0x42,x&255,x>>8]);B.sent=x}}catch(e){B.sent=-1}B.busy=false}
+let want=null;
+function conn(){$('conn').innerHTML=$('rconn').innerHTML=B.ok?`<span class="dot"></span><span>${esc(B.name)}</span>`:ic('bt')+'<span>Koppel</span>';$('gear').innerHTML=ic('gear')}
+function devices(m=''){conn();dlg(`<div class="stack" style="gap:22px"><h2>${want?'Koppel eerst je trainer':'Apparaten'}</h2>${navigator.bluetooth?`<p class="mut">Trap even, en sluit Zwift en de Wahoo-app helemaal af.</p><div class="dev">${ic('train')}<span class="row">${B.ok?`<span class="dot"></span>${esc(B.name)}`:'Trainer'}</span><button class="${B.ok?'':'pri'}" data-a="trainer">${B.ok?'Wissel':'Zoek'}</button>${ic('heart')}<span class="row">${B.hr?`<span class="dot"></span>${esc(B.hr.name||'Hartslagband')}`:'Hartslagband'}</span><button data-a="heart">${B.hr?'Wissel':'Zoek'}</button></div>`:`<p>Hier is Bluetooth geblokkeerd. Open de app op je iPad in Bluefy, of op een computer in Chrome.</p>`}${m||B.err?`<p role="alert">${esc(m||B.err)}</p>`:''}</div>`)}
+/* ---------- rijden ---------- */
+let X=null,ac=null,lock=null;
+const tone=(f,d=.12)=>{if(!st.beep||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const awake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch(e){}};
+function start(id,k,demo,old){const w=getW(id);if(!w)return;if(!demo&&!B.ok){want={id,k};devices();return}want=null;
+ try{ac=ac||new AudioContext();ac.resume()}catch(e){}awake();$('dlg').open&&shut();const g=segs(w);
+ X={w,k,demo,g,T:g.reduce((a,s)=>a+s.d,0),t:old?.t||0,log:old?.log||[],k1:old?.k1||lvl(w)/100,on:!!demo,why:'auto',last:Date.now(),x:demo?10:1,acc:0,low:0,res:Date.now(),ftp:ftp(),beep:0,note:''};
+ const mx=Math.max(110,...g.map(s=>Math.max(pct(s,s.a),pct(s,s.b))))*1.2;X.mx=mx;$('rn').textContent=w.name+(demo?' (proefrit)':'');$('spd').hidden=!demo;$('spd').textContent='Tempo 10×';$('rc').innerHTML=prof(w,1,mx)+'<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="tr" fill="none" stroke="var(--ink)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line id="now" y1="0" y2="100" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+ $('shell').inert=true;$('ride').hidden=false;tick()}
+const at=()=>{let e=0;for(let i=0;i<X.g.length;i++){const s=X.g[i];if(X.t<e+s.d)return{s,i,e,left:e+s.d-X.t};e+=s.d}return null};
+const goal=(s,e)=>{const v=s.a+(s.b-s.a)*(X.t-e)/s.d;return s.w?v:v/100*X.ftp*X.k1};
+function halt(why,note=''){if(!X)return;X.on=false;X.why=why;X.note=note}
+function go(){X.on=true;X.note='';X.res=Date.now();X.low=0}
+function tick(){if(!X)return;const n=Date.now(),dt=(n-X.last)/1000;X.last=n;let p=at();
+ if(X.demo&&p){const g=goal(p.s,p.e);B.w=X.on?Math.round(g+Math.sin(X.t/3)*4+(Math.random()-.5)*8):0;B.c=X.on?88+Math.round(Math.sin(X.t/20)*3):0;B.h=X.on?Math.round(105+g/X.ftp*50):null;B.at=B.hat=n}
+ const fresh=n-B.at<5000,pw=fresh?B.w:0;
+ if(!X.demo){if(X.on){if(dt>8)halt('manual','De app stond op de achtergrond.');X.low=pw<8?X.low+dt:0;if(X.low>4)halt('auto')}else if(X.why==='auto'&&B.ok&&pw>=15)go()}
+ if(X.on&&p){const was=p.i;X.t+=dt*X.x;X.acc+=dt*X.x;while(X.acc>=1){X.acc--;X.log.push([Math.round(X.t),pw,n-B.hat<8000&&B.h||0,fresh&&B.c?Math.round(B.c):0])}
+  p=at();if(!p){finish();return}
+  if(p.i!==was){tone(1100,.35);X.beep=0}else if(p.left<=3.05&&Math.ceil(p.left)!==X.beep&&p.i<X.g.length-1&&X.x===1&&p.s.d>=15){X.beep=Math.ceil(p.left);tone(700)}
+  if(!X.demo&&X.log.length%10===0&&X.log.length!==X.sv){X.sv=X.log.length;st.live={id:X.w.id,k:X.k,t:X.t,log:X.log,k1:X.k1};save()}}
+ if(!p)return;const g=goal(p.s,p.e);
+ if(!X.demo)aim(X.on?g*Math.min(1,.5+(n-X.res)/1000*.1):50);
+ const nx=X.g[p.i+1],pc=pct(p.s,(p.s.a+p.s.b)/2),L=X.log.slice(-3);
+ $('rp').textContent=X.on?Math.round(L.length?L.reduce((a,l)=>a+l[1],0)/L.length:pw):pw;$('rt').textContent=Math.round(g);$('rl').textContent=mm(Math.ceil(p.left));
+ $('rcad').textContent=fresh&&B.c!=null?Math.round(B.c):'–';$('rh').textContent=n-B.hat<8000&&B.h?B.h:'–';$('re').textContent=mm(X.log.length);$('rr').textContent=X.w.id==='test'?'':mm(X.T-X.t);$('rrl').textContent=X.w.id==='test'?'tot je stopt':'te gaan';$('rk').textContent=Math.round(X.k1*100)===100?'':` op ${Math.round(X.k1*100)}%`;
+ $('rnx').textContent=nx?`Hierna ${nx.d>=60?+(nx.d/60).toFixed(1)+' min':nx.d+' sec'} op ${Math.round(nx.w?nx.a:nx.a/100*X.ftp*X.k1)} W`:'Laatste blok';
+ $('msg').textContent=B.err&&!X.demo?B.err:X.on?zone(pc)+(p.s.n?`, ${p.s.i} van ${p.s.n}`:''):X.note||(X.why==='auto'?(X.log.length?'Gepauzeerd. Trap om verder te gaan.':'Begin met trappen om te starten.'):'Gepauzeerd');
+ const bi=X.on?'pause':'play';if($('bp').dataset.i!==bi){$('bp').dataset.i=bi;$('bp').innerHTML=ic(bi);$('bp').setAttribute('aria-label',X.on?'Pauze':'Ga verder')}
+ const tz=pc*(p.s.w?1:X.k1);$('ride').style.backgroundColor=X.on?`var(--t${tz<60?1:tz<76?2:tz<95?3:tz<107?4:5})`:'var(--t1)';if(X.cs!==p.i){X.cs=p.i;[...$('rc').firstChild.children].forEach((e,i)=>e.className=i<p.i?'past':i===p.i?'cur':'')}$('now').setAttribute('x1',X.t/X.T*1000);$('now').setAttribute('x2',X.t/X.T*1000);
+ if(X.log.length!==X.dr){X.dr=X.log.length;const q=Math.max(1,Math.floor(X.log.length/500)),pt=[];for(let i=0;i<X.log.length;i+=q){const c=X.log.slice(i,i+q);pt.push(`${(c[0][0]/X.T*1000).toFixed(1)},${(100-Math.min(100,c.reduce((a,l)=>a+l[1],0)/c.length/X.ftp*100/X.mx*100)).toFixed(1)}`)}$('tr').setAttribute('points',pt.join(' '))}}
+function finish(){const r=X;if(!r)return;X=null;$('ride').hidden=true;$('shell').inert=false;st.live=null;try{lock?.release()}catch(e){}if(!r.demo&&B.ok)aim(50);tone(1300,.5);
+ if(r.demo){B.w=0;B.c=B.h=null}const l=r.log,s=l.length;let best=0,sum=0;l.forEach((x,i)=>{sum+=x[1]-(i>=60?l[i-60][1]:0);if(i>=59)best=Math.max(best,sum/60)});
+ const tot=l.reduce((a,x)=>a+x[1],0),hr=l.filter(x=>x[2]),f=r.w.id==='test'&&s>=420?Math.round(best*.75):0,full=r.t>=r.T*.8||f>0;
+ if(!r.demo&&s>=60){const now=Date.now();if(st.ik){st.up.push({at:now,n:r.w.name,log:l});st.up=st.up.slice(-3)}st.hist.push({at:now,kind:r.w.kind,full,n:r.w.name,s,w:Math.round(tot/s),h:hr.length?Math.round(hr.reduce((a,x)=>a+x[2],0)/hr.length):0,kj:Math.round(tot/1000)});if(r.k&&full&&st.plan&&!st.plan.done.includes(r.k))st.plan.done.push(r.k)}
+ draw();if(!r.demo&&s>=60)sync();if(s<60)return;dlg(`<div class="stack"><h2 class="mut" style="font-size:18px">${r.demo?'Proefrit klaar':full?'Training klaar':'Rit bewaard'}</h2><h1>${Math.round(tot/s)} W gemiddeld</h1><p>${mm(s)} gereden, ${Math.round(tot/1000)} kJ.${r.demo?' Een proefrit komt niet in je historie.':!full&&r.k?' Je reed minder dan 80%, dus de training blijft open staan in je schema.':''}</p>${r.w.id==='test'&&!r.demo?(f?`<p>Je beste minuut was ${Math.round(best)} watt. Dat geeft een geschatte FTP van <b>${f} watt</b>.</p><button class="pri" data-a="setftp" data-n="${f}">Gebruik ${f} watt</button>`:'<p>De test was te kort voor een schatting van je FTP.</p>'):''}${r.demo||f?'':`<div class="stack" style="gap:8px"><p>Hoe zwaar was het?</p><div class="row">${[[2,'Makkelijk'],[4,'Prima'],[6,'Stevig'],[8,'Zwaar'],[10,'Niet te doen']].map(([v,n])=>`<button data-a="rpe" data-n="${v}">${n}</button>`).join('')}</div></div>`}</div>`)}
+/* ---------- acties ---------- */
+const clone=o=>JSON.parse(JSON.stringify(o)),uid=()=>'u'+Date.now().toString(36);
+const fail=x=>x.name==='NotFoundError'?'Niets gekozen.':x.name==='SecurityError'||/permissions policy/i.test(x.message)?'Bluetooth is op deze plek geblokkeerd, bijvoorbeeld omdat je de app binnen Claude hebt geopend. Op een computer: open het bestand index.html in Chrome. Op je iPad: open je eigen webadres in Bluefy.':'Koppelen lukte niet: '+x.message;
+const A={
+tab(d){st.tab=d.id;draw();scrollTo(0,0)},shut,devices(){devices()},yes(){const f=pend;pend=null;shut();f&&f()},
+async trainer(e){try{e.textContent='Zoekt';await trainer();if(want){const w=want;start(w.id,w.k)}else devices()}catch(x){B.ok=!!B.dev?.gatt?.connected&&B.ok;devices(fail(x))}},
+async heart(){try{await heart();devices()}catch(x){devices(fail(x))}},
+ftp0(){const v=num($('ftp0').value,60,500,0);if(v)st.ftp=Math.round(v);draw()},setftp(d){st.ftp=+d.n;shut();draw()},
+view(d){const w=getW(d.id),own=st.mine.some(x=>x.id===w.id),dn=d.k&&st.plan?.done.includes(d.k);dlg(`<div class="stack" style="gap:20px"><div><h2>${esc(w.name)}</h2><p class="mut">${durT(w)}, ${esc(gist(w).replace(/^E/,'e'))}</p></div><div class="lg">${prof(w,2)}</div>${w.desc?`<p>${esc(w.desc)}</p>`:''}<div class="row"><button class="pri" data-a="start" data-id="${w.id}" data-k="${d.k||''}">${ic('play')}Start</button><button class="quiet" data-a="start" data-id="${w.id}" data-demo="1">Proefrit</button>${dn?`<button class="quiet" data-a="undo" data-k="${d.k}">Toch niet gedaan</button>`:d.k?`<button class="quiet" data-a="skipS" data-k="${d.k}">Sla over</button>`:''}${own?`<button class="quiet" data-a="editW" data-id="${w.id}">${ic('edit')}Bewerk</button>`:w.id==='test'?'':`<button class="quiet" data-a="copyW" data-id="${w.id}">${ic('copy')}Eigen versie</button>`}</div></div>`)},
+rpe(d){const h=st.hist[st.hist.length-1],e=EXP[h.kind],o=st.lvl;h.rpe=+d.n;if(HARD.includes(h.kind)&&st.live===null){if(h.rpe>=e+2||h.rpe>=10||!h.full&&h.rpe>=8)st.lvl=Math.max(88,o-3);else if(h.full&&h.rpe<=e-2)st.lvl=Math.min(112,o+2)}save();const c=st.lvl-o;dlg(`<div class="stack"><h2>${c>0?'Volgende keer iets zwaarder':c<0?'Volgende keer iets lichter':'Genoteerd'}</h2><p>${c?`Je zware blokken gaan van ${o}% naar ${st.lvl}%.`:'Je niveau blijft gelijk.'}</p></div>`);draw()},
+feel(d){st.feel=st.feel?.d===day()&&st.feel.v===d.n?null:{d:day(),v:d.n};st.ovr='';draw()},ovr(){st.ovr=day();draw()},
+pf(d){st.pf={...st.pf,[d.f]:d.f==='goal'?d.n:+d.n};draw()},
+mkP(){const p=personal(st.pf),f=()=>{const id=uid();st.plans=st.plans.filter(x=>!(x.pers&&x.id!==st.plan?.id));st.gen=[...st.gen.filter(g=>!p.gen.some(w=>w.id===g.id)),...p.gen].filter(g=>p.gen.includes(g)||st.plans.some(x=>x.weeks.flat().includes(g.id))||st.ep?.weeks.flat().includes(g.id));st.plans.unshift({id,own:1,pers:1,name:p.name+' op maat',weeks:p.weeks});st.plan={id,n:9,done:[]};st.tab='train'};st.plan?.done.length?undoable('Nieuw schema begonnen',f):(f(),draw());scrollTo(0,0)},
+link(){const v=$('ikey').value.trim();if(!v)return;st.ik=v;st.syn=0;draw();sync()},syncN(){syncErr='';document.activeElement?.blur();sync()},unlink(){undoable('Garmin ontkoppeld',()=>{st.ik='';st.well=null;st.syn=0;st.iftp=0;st.up=[]})},
+undoT(){if(back){st=JSON.parse(back);back=null}$('toast').hidden=true;draw()},setN(d){pickN[d.id]=+d.n;draw()},
+start(d){start(d.id,d.k||'',!!d.demo)},resume(){const l=st.live;start(l.id,l.k,false,l)},droplive(){st.live=null;draw()},
+pause(){X.on?halt('manual'):go();tick()},skip(){const p=at();if(p){X.t=p.e+p.s.d+.001;X.beep=0;if(!at())finish();else tick()}},
+easier(){if(X.w.id!=='test')X.k1=Math.max(.5,X.k1-.05);tick()},harder(){if(X.w.id!=='test')X.k1=Math.min(1.5,X.k1+.05);tick()},speed(){X.x={1:10,10:60,60:1}[X.x];$('spd').textContent=`Tempo ${X.x}×`},
+stop(){if(X.log.length<60||X.w.id==='test')finish();else{halt('manual');sure('Rit stoppen?','Stop en bewaar',finish)}},
+pick(d){if(st.plan?.id===d.id){st.plan.n=+d.n;draw();return}const f=()=>{st.plan={id:d.id,n:+d.n,done:[]};st.tab='train'};st.plan?.done.length?undoable('Nieuw schema begonnen',f):(f(),draw());scrollTo(0,0)},
+skipS(d){if($('dlg').open)shut();undoable('Overgeslagen',()=>st.plan.done.push(d.k))},undo(d){shut();st.plan.done=st.plan.done.filter(k=>k!==d.k);draw()},
+newW(){st.ew={id:uid(),name:'Mijn workout',kind:'Eigen',desc:'',blocks:[R(8,45,75),I(4,4,95,3,55),R(5,60,40)]};draw()},copyW(d){st.ew={...clone(getW(d.id)),id:uid(),name:getW(d.id).name+' (eigen)',kind:'Eigen'};st.tab='work';shut();draw();scrollTo(0,0)},editW(d){if($('dlg').open)shut();st.tab='work';st.ew=clone(getW(d.id));draw();scrollTo(0,0)},
+addB(d){st.ew.blocks.push(d.t==='int'?I(4,3,100,3,55):d.t==='ramp'?R(5,50,75):S(10,70));draw()},delB(d){undoable('Blok weg',()=>st.ew.blocks.splice(+d.i,1))},dupB(d){st.ew.blocks.splice(+d.i,0,clone(st.ew.blocks[+d.i]));draw()},up(d){const b=st.ew.blocks,i=+d.i;[b[i-1],b[i]]=[b[i],b[i-1]];draw()},
+saveW(){const i=st.mine.findIndex(w=>w.id===st.ew.id);i<0?st.mine.unshift(st.ew):st.mine[i]=st.ew;st.ew=null;draw();scrollTo(0,0)},cancelW(){st.ew=null;draw()},
+delW(){undoable('Workout verwijderd, ook uit je schema\'s',()=>{const id=st.ew.id;st.mine=st.mine.filter(w=>w.id!==id);for(const p of st.plans)if(p.weeks.flat().includes(id)){p.weeks=p.weeks.map(k=>k.filter(x=>x!==id));if(st.plan?.id===p.id)st.plan.done=[]}if(st.ep)st.ep.weeks=st.ep.weeks.map(k=>k.filter(x=>x!==id));st.ew=null})},
+newP(){st.ep={id:uid(),own:1,name:'Mijn schema',weeks:[[],[],[],[]]};draw()},copyP(d){const p=clone(getP(d.id));st.ep={...p,id:uid(),own:1,name:p.name+' (eigen)',desc:''};st.tab='plans';draw();scrollTo(0,0)},editP(d){st.ep=clone(getP(d.id));st.tab='plans';draw();scrollTo(0,0)},
+addWk(){st.ep.weeks.push([]);draw()},dupWk(d){st.ep.weeks.splice(+d.i,0,[...st.ep.weeks[+d.i]]);draw()},delWk(d){undoable('Week weg',()=>st.ep.weeks.splice(+d.i,1))},delS(d){st.ep.weeks[+d.i].splice(+d.j,1);draw()},
+saveP(){const e=st.ep,i=st.plans.findIndex(p=>p.id===e.id);if(i>=0&&st.plan?.id===e.id&&JSON.stringify(st.plans[i].weeks)!==JSON.stringify(e.weeks)){const o=st.plans[i].weeks;st.plan.done=st.plan.done.filter(k=>{const[a,b]=k.split('-');return o[a]?.[b]===e.weeks[a]?.[b]})}i<0?st.plans.unshift(e):st.plans[i]=e;st.ep=null;draw();scrollTo(0,0)},cancelP(){st.ep=null;draw()},
+delP(){undoable('Schema verwijderd',()=>{st.plans=st.plans.filter(p=>p.id!==st.ep.id);if(st.plan?.id===st.ep.id)st.plan=null;st.ep=null})},
+delH(d){undoable('Rit verwijderd',()=>{st.hist=st.hist.filter(h=>h.at!=d.id)})},
+async backup(e){const t=JSON.stringify({...st,ik:'',well:null,up:[],live:null});try{await navigator.clipboard.writeText(t);e.innerHTML=ic('check')+'Gekopieerd'}catch(x){$('bk').value=t;$('bk').select();e.textContent='Kopieer de tekst hieronder'}},
+restore(){let o;try{o=JSON.parse($('bk').value);if(!Array.isArray(o.hist)||!Array.isArray(o.mine)||!Array.isArray(o.plans))throw 0}catch(e){dlg('<div class="stack"><h2>Dit is geen geldige reservekopie</h2></div>');return}undoable('Kopie teruggezet',()=>{st={...DEF,...o,ik:st.ik,well:st.well,up:st.up}})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.closest('#shell')&&b.dataset.a==='tab')$('toast').hidden=true;const n=b.dataset.a;['trainer','backup'].includes(n)?A[n](b):A[n](b.dataset)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.s==='ftp')st.ftp=Math.round(num(t.value,60,500,st.ftp));else if(d.s==='beep')st.beep=t.checked;else if(d.w)st.ew.name=t.value.trim()||'Mijn workout';else if(d.p)st.ep.name=t.value.trim()||'Mijn schema';else if(d.b){const b=st.ew.blocks[+d.b];b[d.f]=num(t.value,+d.min,+d.max,b[d.f]);if(d.f==='n')b.n=Math.round(b.n)}else if(d.add&&t.value)st.ep.weeks[+d.add].push(t.value);else return;
+ // wacht tot de tik die dit veld verliet is afgehandeld
+ setTimeout(()=>{const f=document.activeElement?.id;draw();f&&$(f)?.focus()},180)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&X)awake()});
+$('dlg').addEventListener('close',()=>{pend=null;want=null});$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))shut()});
+for(const[k,i,t]of[['bstop','stop','Stop'],['bskip','skip','Volgend blok']])$(k).innerHTML=ic(i)+`<span>${t}</span>`;$('bmin').innerHTML=ic('minus');$('bplus').innerHTML=ic('plus');
+setInterval(tick,250);draw();if(st.ik&&Date.now()-st.syn>18e5)sync();
+
+}
+</script></body></html>
